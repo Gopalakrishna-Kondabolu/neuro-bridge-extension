@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neuro-Bridge Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Neuro-Bridge</h1>
+      <p class="subtitle">Cognitive Accessibility Engine</p>
+    </header>
+
+    <div class="card">
+      <div class="control-group">
+        <div class="label-box">
+          <h2>Bionic Reading</h2>
+          <p>Highlight word starts for focus.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="bionicToggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="control-group">
+        <div class="label-box">
+          <h2>Sensory Shield</h2>
+          <p>Hide ads and distractions.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="shieldToggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="control-group">
+        <div class="label-box">
+          <h2>Focus Ruler</h2>
+          <p>Reading guide follows mouse.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="rulerToggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" style="display:block;">
+      <div class="label-box" style="margin-bottom:10px;">
+        <h2>Neuro-Speech</h2>
+        <p>Read the article aloud.</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button id="speechStart" class="btn-primary">▶ Play</button>
+        <button id="speechStop" class="btn-secondary">⏹ Stop</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+  <div class="label-box">
+    <h2>Dyslexia Font</h2>
+    <p>Use easy-to-read font.</p>
+  </div>
+  <label class="switch">
+    <input type="checkbox" id="fontToggle">
+    <span class="slider round"></span>
+  </label>
+</div>
+
+    <div class="status-bar" id="statusMessage">
+      Extension Ready
+    </div>
+    
+    <script src="popup.js"></script>
+  </div>
+</body>
+</html>

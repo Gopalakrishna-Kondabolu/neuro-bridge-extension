@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuro-Bridge | Accessibility Redefined</title>
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            --bg-dark: #050505;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --neon-pink: #ff007f;
+            --neon-glow: 0 0 20px rgba(255, 0, 127, 0.5);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --border-light: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 127, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.1) 0%, transparent 40%);
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(5, 5, 5, 0.8);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--neon-pink); }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover { color: var(--neon-pink); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, rgba(255, 0, 127, 0.08) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #ffccf2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        /* Hero Buttons Container */
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* 1. Add Extension Button (Primary) */
+        .btn-add {
+            padding: 15px 40px;
+            background: var(--neon-pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--neon-glow);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-add:hover { 
+            transform: scale(1.05); 
+            background: #d6006a;
+        }
+
+        /* 2. Explore Features Button (Secondary) */
+        .btn-explore {
+            padding: 15px 40px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-light);
+            color: white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-explore:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* --- FEATURES (CRISS-CROSS LAYOUT) --- */
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+        
+        .section-header h2 { font-size: 3rem; margin-bottom: 10px; }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 150px;
+            gap: 60px;
+        }
+
+        .feature-row:nth-child(even) { flex-direction: row-reverse; }
+
+        .feature-text { flex: 1; }
+
+        .feature-visual {
+            flex: 1;
+            height: 400px;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .feature-visual::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 30px;
+            background: rgba(255,255,255,0.05); border-bottom: 1px solid var(--border-light);
+        }
+
+        .feature-visual .mockup-content {
+            font-size: 5rem; opacity: 0.8;
+            filter: drop-shadow(0 0 10px rgba(255,0,127,0.3));
+        }
+
+        .feature-text h3 { font-size: 2.5rem; margin-bottom: 20px; color: var(--neon-pink); }
+        .feature-text p { font-size: 1.1rem; margin-bottom: 30px; color: var(--text-gray); }
+
+        .steps-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--neon-pink);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .steps-box h4 {
+            font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 15px; color: white;
+        }
+
+        .steps-box ul { list-style: none; }
+        .steps-box li {
+            margin-bottom: 10px; font-size: 0.95rem; color: var(--text-gray);
+            display: flex; align-items: center;
+        }
+        .steps-box li::before {
+            content: '➤'; color: var(--neon-pink); margin-right: 10px; font-size: 0.8rem;
+        }
+
+        footer {
+            text-align: center; padding: 50px; border-top: 1px solid var(--border-light);
+            color: var(--text-gray); font-size: 0.9rem;
+        }
+
+        /* --- INSTALLATION TOAST NOTIFICATION --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+            border: 1px solid var(--neon-pink);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .feature-row, .feature-row:nth-child(even) {
+                flex-direction: column; text-align: left; gap: 30px; margin-bottom: 80px;
+            }
+            header { padding: 20px; }
+            nav { display: none; }
+            .hero-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Neuro<span>Bridge</span></div>
+        <nav>
+            <ul>
+                <li><a href="#visualizer">Visualizer</a></li>
+                <li><a href="#shield">Shield</a></li>
+                <li><a href="#speech">Speech</a></li>
+                <li><a href="#focus">Focus</a></li>
+            </ul>
+        </nav>
+        </header>
+
+    <section class="hero">
+        <h1>Bridge the Gap Between<br>Mind & Web.</h1>
+        <p>A next-generation accessibility suite featuring Structural Visualization, Sensory Shielding, and Neural Speech engines.</p>
+        
+        <div class="hero-actions">
+            <button id="installBtn" class="btn-add" onclick="simulateInstall()">
+                <span>+</span> Add to Extension
+            </button>
+
+            <button class="btn-explore" onclick="document.getElementById('visualizer').scrollIntoView({behavior: 'smooth'})">
+                Explore Features
+            </button>
+        </div>
+    </section>
+
+    <div class="features-container">
+        
+        <div class="section-header">
+            <h2>Core Engines</h2>
+            <p>Scroll down to see how to use each superpower.</p>
+        </div>
+
+        <div class="feature-row" id="visualizer">
+            <div class="feature-text">
+                <h3>Structural Visualizer</h3>
+                <p>Don't get lost in walls of text. Our Mermaid.js engine instantly converts complex paragraphs into clear, logical flowcharts.</p>
+                <div class="steps-box">
+                    <h4>How to use:</h4>
+                    <ul>
+                        <li>Find a long or complex paragraph.</li>
+                        <li>Highlight the text with your mouse.</li>
+                        <li>Right-click and select "Neuro-Bridge: Visualize".</li>
+                        <li>Watch as a flowchart popup explains the logic.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="mockup-content">🧠</div>
+            </div>
+        </div>
+
+        <div class="feature-row" id="shield">
+            <div class="feature-text">
+                <h3>Sensory Shield</h3>
+                <p>The web is noisy. Our Aggressive Shield uses DOM mutation observers to hunt down and remove ads and distractions.</p>
+                <div class="steps-box">
+                    <h4>How to use:</h4>
+                    <ul>
+                        <li>Click the Neuro-Bridge puzzle icon.</li>
+                        <li>Toggle "Sensory Shield" to ON.</li>
+                        <li>Ads vanish and the background turns calm Cream.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="mockup-content">🛡️</div>
+            </div>
+        </div>
+
+        <div class="feature-row" id="speech">
+            <div class="feature-text">
+                <h3>Neuro-Speech</h3>
+                <p>Give your eyes a break. Our speech engine identifies the main article content and reads it aloud.</p>
+                <div class="steps-box">
+                    <h4>How to use:</h4>
+                    <ul>
+                        <li>Open an article or blog post.</li>
+                        <li>Click the Neuro-Bridge icon -> "Play" ▶.</li>
+                        <li>Sit back and listen.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="mockup-content">🗣️</div>
+            </div>
+        </div>
+
+        <div class="feature-row" id="focus">
+            <div class="feature-text">
+                <h3>Focus Suite</h3>
+                <p>Essential tools for Dyslexia and ADHD, including a Reading Ruler, Bionic Reading, and OpenDyslexic font.</p>
+                <div class="steps-box">
+                    <h4>How to use:</h4>
+                    <ul>
+                        <li>Toggle "Focus Ruler" for a reading line.</li>
+                        <li>Toggle "Dyslexia Font" for easier reading.</li>
+                        <li>Toggle "Bionic Reading" for speed.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="mockup-content">📏</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Neuro-Bridge Project © 2026. Built for the Chrome Browser.</p>
+    </footer>
+
+    <div id="toast">Checking Compatibility...</div>
+
+    <script>
+        function simulateInstall() {
+            const btn = document.getElementById('installBtn');
+            const toast = document.getElementById('toast');
+            
+            // 1. Disable Button
+            btn.innerHTML = "Installing...";
+            btn.style.opacity = "0.7";
+            btn.style.cursor = "wait";
+
+            // 2. Show Toast: Checking...
+            toast.className = "show";
+            toast.innerText = "Checking Compatibility...";
+
+            // 3. Step 2: Downloading...
+            setTimeout(() => {
+                toast.innerText = "Downloading Package...";
+            }, 1000);
+
+            // 4. Step 3: Success!
+            setTimeout(() => {
+                toast.innerText = "🎉 Added to Browser!";
+                btn.innerHTML = "<span>✓</span> Added";
+                btn.style.background = "#2ecc71"; // Green color
+                btn.style.opacity = "1";
+                btn.style.cursor = "default";
+                
+                // Hide toast after a bit
+                setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>
